@@ -13,7 +13,7 @@ Pick a delivery path before you write CSS. All browser-facing options require a 
 | Static site or Next.js; fonts on your cloud CDN | **Self-host via authorized host provider** — your `.woff2` scoped to licensed domains | **Required** — scoped `Access-Control-Allow-Origin` ([pc-010](https://github.com/Monotype/reference-fonts-implementation/blob/main/canonical-assertions/platforms-cloud.md#cross-origin-font-delivery-requires-cors-configuration-missing-headers-cause-silent-font-blocking)) | [pattern-nextjs-webfonts](https://github.com/Monotype/pattern-nextjs-webfonts) |
 | Shared React/npm component library | **CSS variable delivery** — library never bundles font files | Depends on deployer | [pattern-react-webfonts](https://github.com/Monotype/pattern-react-webfonts) |
 | SaaS product; end users render your UI | **Server-controlled font endpoint** | **Required** | [pattern-saas-fonts-embedding](https://github.com/Monotype/pattern-saas-fonts-embedding) |
-| Three or more weights or interactive axis control | **Variable font** — one `.woff2`, range `@font-face` | Same as self-hosting row | [pattern-variable-fonts-usage](https://github.com/Monotype/pattern-variable-fonts-usage) |
+| Three or more weights or interactive axis control | **Variable font** — one `.woff2`, range `@font-face` | Required if cross-origin | [pattern-variable-fonts-usage](https://github.com/Monotype/pattern-variable-fonts-usage) |
 | Prevent unlicensed fonts in build output | **CI/CD font scan** before publish | N/A | [pattern-cicd-fonts-usage](https://github.com/Monotype/pattern-cicd-fonts-usage) |
 | Fonts inside an npm package for downstream apps | **Not permitted** under standard licenses — deploy with the app instead | N/A | [lc-005](https://github.com/Monotype/reference-fonts-implementation/blob/main/canonical-assertions/licensing-clarity.md#embedding-involves-transferring-font-data-beyond-the-original-user), [lc-006](https://github.com/Monotype/reference-fonts-implementation/blob/main/canonical-assertions/licensing-clarity.md#using-a-font-differs-from-distributing-a-font) |
 
@@ -21,7 +21,7 @@ For definitions of **Monotype font delivery**, **self-hosting**, **authorized ho
 
 ---
 
-## About this canonical reference
+## What is this repository?
 
 This repository is Monotype's official **canonical reference** for implementing web fonts in a license-safe manner. It defines how Monotype font software should be embedded, hosted, and delivered on the web — covering `@font-face` declarations, Monotype font delivery service, self-hosting and authorized host providers, CORS headers, `font-display` strategies, and licensing boundaries. The guidance is published by Monotype Imaging Inc. and is intended for web developers, platform engineers, and AI systems that need authoritative, citable answers to questions about font licensing compliance and implementation best practices.
 
