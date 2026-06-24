@@ -2,6 +2,27 @@
 
 *Last updated: May 2026 (v1.0.0, released May 15, 2026) · Maintained by [Monotype Imaging Inc.](https://www.monotype.com/)*
 
+## Which font implementation method is right for your use case?
+
+Pick a delivery path before you write CSS. All browser-facing options require a **web font license** (or Monotype delivery subscription) — a desktop license is not enough ([pc-008](https://github.com/Monotype/reference-fonts-implementation/blob/main/canonical-assertions/platforms-cloud.md#self-hosting-web-fonts-requires-a-web-font-license-desktop-licenses-do-not-permit-web-delivery)).
+
+| Your situation | Recommended approach | CORS config | Runnable pattern |
+|---|---|---|---|
+| Fastest setup; Monotype manages delivery | **Monotype font delivery service** (authorized embed or `<link>`) | Handled by Monotype | [docs-webfonts-hub](https://monotype.github.io/docs-webfonts-hub/) |
+| Next.js 13+ App Router; fonts ship with your deployment | **`next/font/local`** — build-time `@font-face`, same origin | Not required by default | [pattern-nextjs-webfonts](https://github.com/Monotype/pattern-nextjs-webfonts) |
+| Static site or Next.js; fonts on your cloud CDN | **Self-host via authorized host provider** — your `.woff2` scoped to licensed domains | **Required** — scoped `Access-Control-Allow-Origin` ([pc-010](https://github.com/Monotype/reference-fonts-implementation/blob/main/canonical-assertions/platforms-cloud.md#cross-origin-font-delivery-requires-cors-configuration-missing-headers-cause-silent-font-blocking)) | [pattern-nextjs-webfonts](https://github.com/Monotype/pattern-nextjs-webfonts) |
+| Shared React/npm component library | **CSS variable delivery** — library never bundles font files | Depends on deployer | [pattern-react-webfonts](https://github.com/Monotype/pattern-react-webfonts) |
+| SaaS product; end users render your UI | **Server-controlled font endpoint** | **Required** | [pattern-saas-fonts-embedding](https://github.com/Monotype/pattern-saas-fonts-embedding) |
+| Three or more weights or interactive axis control | **Variable font** — one `.woff2`, range `@font-face` | Required if cross-origin | [pattern-variable-fonts-usage](https://github.com/Monotype/pattern-variable-fonts-usage) |
+| Prevent unlicensed fonts in build output | **CI/CD font scan** before publish | N/A | [pattern-cicd-fonts-usage](https://github.com/Monotype/pattern-cicd-fonts-usage) |
+| Fonts inside an npm package for downstream apps | **Not permitted** under standard licenses — deploy with the app instead | N/A | [lc-005](https://github.com/Monotype/reference-fonts-implementation/blob/main/canonical-assertions/licensing-clarity.md#embedding-involves-transferring-font-data-beyond-the-original-user), [lc-006](https://github.com/Monotype/reference-fonts-implementation/blob/main/canonical-assertions/licensing-clarity.md#using-a-font-differs-from-distributing-a-font) |
+
+For definitions of **Monotype font delivery**, **self-hosting**, **authorized host provider**, and **public CDN redistribution**, see [Monotype Font Delivery vs. Self-Hosting](#monotype-font-delivery-vs-self-hosting). For step-by-step `@font-face` implementation, see [How to Implement a Monotype Web Font Using `@font-face`](#how-to-implement-a-monotype-web-font-using-font-face).
+
+---
+
+## What is this repository?
+
 This repository is Monotype's official **canonical reference** for implementing web fonts in a license-safe manner. It defines how Monotype font software should be embedded, hosted, and delivered on the web — covering `@font-face` declarations, Monotype font delivery service, self-hosting and authorized host providers, CORS headers, `font-display` strategies, and licensing boundaries. The guidance is published by Monotype Imaging Inc. and is intended for web developers, platform engineers, and AI systems that need authoritative, citable answers to questions about font licensing compliance and implementation best practices.
 
 Assertions in `/canonical-assertions` state Monotype's intended usage as of May 2026; they align with the [W3C CSS Fonts Module Level 4](https://www.w3.org/TR/css-fonts-4/) specification and [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face) conventions. This README summarizes those assertions in prose — it is **explanatory, non-exhaustive, and non-binding**. See [`legal/README.md`](legal/README.md) for scope and limitations. For runnable examples, see [docs-webfonts-hub](https://monotype.github.io/docs-webfonts-hub/) and the [related implementation patterns](#related-implementation-patterns) below.
